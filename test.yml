@@ -1,0 +1,16 @@
+config:
+  target: 'http://localhost:3000'
+  phases:
+    - duration: 60
+      arrivalRate: 10
+      name: "Constant 10 req/s"
+
+scenarios:
+  - flow:
+    - post:
+        url: "/items"
+        json:
+          name: "Load {{ $randomString(8) }}"
+          value: {{ $randomNumber(10,999) }}
+    - get:
+        url: "/items"
